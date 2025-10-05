@@ -23,6 +23,7 @@ public class PartyMemberDeletionController {
     @Autowired
     private SuccessfulAccDeletionMessageService successfulAccDeletionMessageService;
 
+    @CrossOrigin(origins = "*")
     @DeleteMapping("/deletion")
     public ResponseEntity<MemberCreationResponse> requestDeletion(@RequestBody MemberDeletionRequest request) {
         try {
@@ -36,6 +37,7 @@ public class PartyMemberDeletionController {
         }
     }
 
+    @CrossOrigin(origins = "*")
     @DeleteMapping("/otp-validation")
     public ResponseEntity<MemberCreationResponse> confirmDeletion(@RequestBody OtpDeletionRequest request) {
         try {

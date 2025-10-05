@@ -24,12 +24,13 @@ public class EventCoordinatorCreationController {
     @Autowired
     private AdminRepository adminRepository;
 
+    @CrossOrigin(origins = "*")
     @PostMapping("/register")
     public ResponseEntity<EventCoordinatorCreationResponse> requestOtp(@RequestBody EventCoordinatorCreationRequest request) {
         try {
             EventCoordinator coordinator = new EventCoordinator();
             coordinator.setName(request.getName());
-            coordinator.setUserName(request.getUserName());
+            coordinator.setUserName("ec"+request.getUserName());
             coordinator.setPassword(request.getPassword());
             coordinator.setEmail(request.getEmail());
             coordinator.setPhno(request.getPhno());
@@ -50,6 +51,7 @@ public class EventCoordinatorCreationController {
         }
     }
 
+    @CrossOrigin(origins = "*")
     @PostMapping("/verify-otp")
     public ResponseEntity<EventCoordinatorCreationResponse> verifyOtp(@RequestBody OtpVerificationRequest request) {
         try {

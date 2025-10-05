@@ -15,4 +15,8 @@ public interface EventCoordinatorRepository extends JpaRepository<EventCoordinat
     Optional<EventCoordinator> findByAadharNo(String aadharNo);
     Optional<EventCoordinator> findByPhno(String phno);
     List<EventCoordinator> findByAdmin_AdminId(Integer adminId);
+
+    Optional<EventCoordinator> findByUserNameAndPassword(String userName, String password);
+
+
 }

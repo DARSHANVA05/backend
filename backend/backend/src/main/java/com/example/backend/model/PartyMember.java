@@ -161,6 +161,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 @Entity
 @Table(name = "party_members",
@@ -246,6 +247,11 @@ public class PartyMember {
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 
-    public EventCoordinator getEventCoordinator() { return eventCoordinator; }
-    public void setEventCoordinator(EventCoordinator eventCoordinator) { this.eventCoordinator = eventCoordinator; }
+    public EventCoordinator getEventCoordinator() {
+        return eventCoordinator;
+    }
+
+    public void setEventCoordinator(EventCoordinator eventCoordinator) {
+        this.eventCoordinator = eventCoordinator;
+    }
 }

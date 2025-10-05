@@ -12,4 +12,7 @@ public interface PartyMemberRepository extends JpaRepository<PartyMember, Intege
     Optional<PartyMember> findByPhno(String phno);
     Optional<PartyMember> findByAadharno(String aadharno);
     Optional<PartyMember> findByUserName(String userName);
+
+    Optional<PartyMember> findByUserNameAndPassword(String userName, String password);
+
 }

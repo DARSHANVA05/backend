@@ -4,6 +4,7 @@ public class MemberCreationResponse {
     private String status;
     private Object data;
 
+
     public MemberCreationResponse() {}
 
     public MemberCreationResponse(String status, Object data) {

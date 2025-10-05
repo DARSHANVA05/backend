@@ -10,6 +10,16 @@ public class MemberCreationRequest {
     private Integer age;
     private String aadharno;
 
+    private int eventCoordinatorId;
+
+    public int getEventCoordinatorId() {
+        return eventCoordinatorId;
+    }
+
+    public void setEventCoordinatorId(int eventCoordinatorId) {
+        this.eventCoordinatorId = eventCoordinatorId;
+    }
+
     public String getName() {
         return name;
     }

@@ -1,6 +1,8 @@
 package com.example.backend.service.partyMember;
 
+import com.example.backend.model.EventCoordinator;
 import com.example.backend.model.PartyMember;
+import com.example.backend.repository.EventCoordinatorRepository;
 import com.example.backend.repository.PartyMemberRepository;
 import com.example.backend.service.partyMember.OtpService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +25,9 @@ public class PartyMemberCreationService {
 
 
     private final Map<String, PartyMember> pendingRegistrations = new HashMap<>();
+
+    @Autowired
+    private EventCoordinatorRepository eventCoordinatorRepository;
 
 
     public String addMember(PartyMember member) {
@@ -54,7 +59,7 @@ public class PartyMemberCreationService {
                 throw new RuntimeException("Failed to send OTP to " + member.getPhno());
             }
 
-            return "OTP sent successfully to " + member.getPhno();
+            return otp;
 
         } catch (DataIntegrityViolationException e) {
             throw new RuntimeException("Database constraint violation: " + e.getRootCause().getMessage());
@@ -91,4 +96,10 @@ public class PartyMemberCreationService {
     public Optional<PartyMember> getPendingRegistration(String phno) {
         return Optional.ofNullable(pendingRegistrations.get(phno));
     }
+
+    public EventCoordinator findEventCoordinatorById(Integer id) {
+        return eventCoordinatorRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Event Coordinator not found with ID: " + id));
+    }
+
 }
